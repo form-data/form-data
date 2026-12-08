@@ -217,6 +217,8 @@ form.append( 'my_file', fs.createReadStream('/foo/bar.jpg'), 'bar.jpg' );
 form.append( 'my_file', fs.createReadStream('/foo/bar.jpg'), {filename: 'bar.jpg', contentType: 'image/jpeg', knownLength: 19806} );
 ```
 
+To prevent header injection and part smuggling, CR and LF are percent-encoded (as `%0D` and `%0A`) in every part header name and value: `name`, `filename`, `contentType`, and the keys and values of an `options.header` object; `"` is also percent-encoded in `name` and `filename`. A string `options.header` is written as-is, and is the caller's responsibility.
+
 #### _Headers_ getHeaders( [**Headers** _userHeaders_] )
 This method adds the correct `content-type` header to the provided array of `userHeaders`.  
 
