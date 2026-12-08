@@ -1,6 +1,5 @@
 'use strict';
 
-var Buffer = require('safe-buffer').Buffer; // eslint-disable-line no-shadow
 var Readable = require('stream').Readable;
 
 var common = require('../common');
