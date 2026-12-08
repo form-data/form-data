@@ -47,8 +47,8 @@
     "mime-types": "^2.1.35"
   },
   "devDependencies": {
-    "@ljharb/eslint-config": "^22.2.3",
-    "auto-changelog": "^2.6.0",
+    "@ljharb/eslint-config": "^22.2.5",
+    "auto-changelog": "^2.7.0",
     "browserify": "^13.3.0",
     "browserify-istanbul": "^2.0.0",
     "coveralls": "^3.1.1",
@@ -67,8 +67,8 @@
     "puppeteer": "^1.20.0",
     "request": "~2.87.0",
     "rimraf": "^2.7.1",
-    "semver": "^6.3.1",
-    "tape": "^5.10.1"
+    "semver": "^6.3.2",
+    "tape": "^5.11.0"
   },
   "license": "MIT",
   "auto-changelog": {
