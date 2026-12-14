@@ -35,3 +35,25 @@ var FormData = require(common.dir.lib + '/form_data');
     }, TypeError);
   });
 }());
+
+(function testSetBoundaryWithLineBreaks() {
+  var invalidValues = ['a\rb', 'a\nb', 'x\r\nX-Injected: 1', '\r\n'];
+
+  invalidValues.forEach(function (value) {
+    var form = new FormData();
+    assert.throws(function () {
+      form.setBoundary(value);
+    }, TypeError);
+    assert.notEqual(form.getBoundary(), value, 'boundary is not set');
+
+    assert.throws(function () {
+      new FormData({ _boundary: value }); // eslint-disable-line no-new
+    }, TypeError, 'constructor option throws');
+  });
+}());
+
+(function testConstructorBoundaryOption() {
+  var form = new FormData({ _boundary: '---something' });
+
+  assert.equal(form.getBoundary(), '---something');
+}());

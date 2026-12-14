@@ -232,7 +232,7 @@ for example:
 #### _Void_ setBoundary(String _boundary_)
 Set the boundary string, overriding the default behavior described above.
 
-_Note: The boundary must be unique and may not appear in the data._
+_Note: The boundary must be unique and may not appear in the data. A boundary containing CR or LF throws a `TypeError`._
 
 #### _Buffer_ getBuffer()
 Return the full formdata request package, as a Buffer. You can insert this Buffer in e.g. Axios to send multipart data.
