@@ -63,7 +63,6 @@
     "pkgfiles": "^2.3.2",
     "playwright-test": "^16.0.0",
     "pre-commit": "^1.2.2",
-    "request": "~2.87.0",
     "rimraf": "^2.7.1",
     "semver": "^6.3.2",
     "tape": "^5.11.0"

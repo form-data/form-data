@@ -4,6 +4,7 @@ var assert = require('assert');
 var fake = require('fake');
 var mime = require('mime-types');
 var http = require('http');
+var PassThrough = require('stream').PassThrough;
 var IncomingForm = require('formidable').IncomingForm;
 var hasOwn = require('hasown');
 
@@ -31,6 +32,20 @@ common.httpsPort = 9443;
 // store server cert in common for later reuse, because self-signed
 common.httpsServerKey = fs.readFileSync(path.join(__dirname, './fixture/key.pem'));
 common.httpsServerCert = fs.readFileSync(path.join(__dirname, './fixture/cert.pem'));
+
+// a stream shaped like a `request` stream: an own `httpModule`, a `path`, and a `response` event
+common.requestStream = function (url) {
+  var stream = new PassThrough();
+  stream.httpModule = http;
+  stream.path = url.replace(/^https?:\/\/[^/]+/, '');
+
+  http.get(url, function (response) {
+    stream.emit('response', response);
+    response.pipe(stream);
+  });
+
+  return stream;
+};
 
 common.testFields = function (FIELDS, callback) {
   var fieldsPassed = Object.keys(FIELDS).length;
