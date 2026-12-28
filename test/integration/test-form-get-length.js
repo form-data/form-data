@@ -8,13 +8,26 @@ var util = require('util');
 
 (function testEmptyForm() {
   var form = new FormData();
+  form.setBoundary('empty-form');
+  var expected = '--empty-form--\r\n';
   var callback = fake.callback('testEmptyForm-getLength');
-  var calls = fake.expectAnytime(callback, [null, 0]).calls;
+  var calls = fake.expectAnytime(callback, [null, Buffer.byteLength(expected)]).calls;
 
   form.getLength(callback);
 
   // Make sure our response is async
   assert.strictEqual(calls.length, 0);
+  assert.strictEqual(form.getLengthSync(), Buffer.byteLength(expected));
+  assert.strictEqual(form.getBuffer().toString(), expected);
+
+  var body = '';
+  form.on('data', function (chunk) {
+    body += chunk;
+  });
+  form.on('end', function () {
+    assert.strictEqual(body, expected);
+  });
+  form.resume();
 }());
 
 (function testUtf8String() {
