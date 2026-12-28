@@ -44,6 +44,18 @@ var FormData = require(common.dir.lib + '/form_data');
   assert.equal(buffer.toString('hex'), expected.toString('hex'));
 }());
 
+(function testArrayBuffer() {
+  var form = new FormData();
+  var expected = new FormData();
+  expected.setBoundary(form.getBoundary());
+
+  form.append('file', Buffer.alloc(2, 255).buffer, 'test.bin');
+  expected.append('file', Buffer.from([255, 255]), 'test.bin');
+
+  assert.deepEqual(form.getBuffer(), expected.getBuffer());
+  assert.equal(form.getLengthSync(), expected.getLengthSync());
+}());
+
 (function testManyFields() {
   var form = new FormData();
   var boundary = form.getBoundary();
