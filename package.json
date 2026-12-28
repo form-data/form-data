@@ -45,7 +45,8 @@
     "combined-stream": "^1.0.8",
     "es-set-tostringtag": "^2.1.0",
     "hasown": "^2.0.4",
-    "mime-types": "^2.1.35"
+    "mime-types": "^2.1.35",
+    "object.assign": "^4.1.7"
   },
   "devDependencies": {
     "@ljharb/eslint-config": "^22.2.5",
