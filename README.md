@@ -30,7 +30,7 @@ var fs = require('fs');
 
 var form = new FormData();
 form.append('my_field', 'my value');
-form.append('my_buffer', new Buffer(10));
+form.append('my_buffer', Buffer.alloc(10));
 form.append('my_file', fs.createReadStream('/foo/bar.jpg'));
 ```
 
@@ -44,7 +44,7 @@ var form = new FormData();
 
 http.request('http://nodejs.org/images/logo.png', function (response) {
   form.append('my_field', 'my value');
-  form.append('my_buffer', new Buffer(10));
+  form.append('my_buffer', Buffer.alloc(10));
   form.append('my_logo', response);
 });
 ```
@@ -58,7 +58,7 @@ var request = require('request');
 var form = new FormData();
 
 form.append('my_field', 'my value');
-form.append('my_buffer', new Buffer(10));
+form.append('my_buffer', Buffer.alloc(10));
 form.append('my_logo', request('http://nodejs.org/images/logo.png'));
 ```
 
@@ -204,7 +204,7 @@ var form = new FormData();
 form.append('my_string', 'my value');
 form.append('my_integer', 1);
 form.append('my_boolean', true);
-form.append('my_buffer', new Buffer(10));
+form.append('my_buffer', Buffer.alloc(10));
 form.append('my_array_as_json', JSON.stringify(['bird', 'cute']));
 ```
 
