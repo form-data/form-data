@@ -31,6 +31,19 @@ var util = require('util');
   form.getLength(callback);
 }());
 
+(function testUtf8Boundary() {
+  var form = new FormData();
+  form.setBoundary('bündary');
+  form.append('my_field', 'my_value');
+
+  var expectedLength = form.getBuffer().length;
+  var callback = fake.callback('testUtf8Boundary-getLength');
+
+  fake.expectAnytime(callback, [null, expectedLength]);
+  form.getLength(callback);
+  assert.strictEqual(form.getLengthSync(), expectedLength);
+}());
+
 (function testBuffer() {
   var FIELD = 'my_field';
   var VALUE = new Buffer(23);
