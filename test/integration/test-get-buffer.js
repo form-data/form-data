@@ -97,3 +97,31 @@ var FormData = require(common.dir.lib + '/form_data');
     assert.ok(ended, 'stream ended');
   });
 }());
+
+(function testBoundaryValue() {
+  var form = new FormData();
+  form.setBoundary('BOUNDARY');
+  form.append('field', '--BOUNDARYhello');
+
+  var buffer = form.getBuffer();
+
+  assert.equal(
+    buffer.toString(),
+    '--BOUNDARY\r\nContent-Disposition: form-data; name="field"\r\n\r\n--BOUNDARYhello\r\n--BOUNDARY--\r\n'
+  );
+  assert.equal(buffer.length, form.getLengthSync());
+}());
+
+(function testCustomHeader() {
+  var form = new FormData();
+  form.setBoundary('BOUNDARY');
+  form.append('field', 'value', { header: 'X-Custom: 1\r\n\r\n' });
+
+  var buffer = form.getBuffer();
+
+  assert.equal(
+    buffer.toString(),
+    'X-Custom: 1\r\n\r\nvalue\r\n--BOUNDARY--\r\n'
+  );
+  assert.equal(buffer.length, form.getLengthSync());
+}());
