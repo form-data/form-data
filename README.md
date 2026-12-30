@@ -208,6 +208,16 @@ form.append('my_buffer', Buffer.alloc(10));
 form.append('my_array_as_json', JSON.stringify(['bird', 'cute']));
 ```
 
+To upload multiple files under one field name, call `append` once per file.
+Each call adds a separate part, in order. Use the exact field name the server
+expects, including brackets if it expects `my_files[]`.
+
+```javascript
+var form = new FormData();
+form.append('my_files', fs.createReadStream('first.pdf'));
+form.append('my_files', fs.createReadStream('second.pdf'));
+```
+
 You may provide a string for options, or an object.
 ```javascript
 // Set filename by providing a string for options
@@ -342,6 +352,20 @@ axios.post('http://example.com', form, {
 })
   .then(response => response)
   .catch(error => error)
+```
+
+#### Browsers
+
+Bundlers that honor the package's `browser` field export the browser's native
+`FormData`. It has no `getHeaders()` method. Append a `File` or `Blob` and pass
+the form directly to `fetch`. Let the browser set the `Content-Type` header
+so it includes the multipart boundary.
+
+```javascript
+// With a file selected in <input type="file">
+var form = new FormData();
+form.append('my_file', document.querySelector('input[type="file"]').files[0]);
+fetch('/upload', { method: 'POST', body: form });
 ```
 
 ## Notes
